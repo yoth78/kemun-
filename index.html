@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kemun Addis — Digital Menu · ከሙን አዲስ</title>
+  <meta name="description" content="Kemun Addis digital restaurant menu — Breakfast, Lunch, Fasting Classics, Drinks, and Extras. Every pot starts with a seed." />
+  <link rel="icon" type="image/png" href="assets/app-seed-dark.png" />
+  <link rel="apple-touch-icon" href="assets/app-submark-dark.png" />
+
+  <!-- Brand Guidelines Typography (p. 26): Gloock, Manrope, Noto Serif/Sans Ethiopic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@400;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Bar: Addis Night + Compact Reversed Logo (Brand Guidelines p. 40) -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#top" class="topbar__brand" aria-label="Kemun Addis Home">
+        <img src="assets/logo-compact-light.png" alt="Kemun Addis" class="topbar__logo" />
+      </a>
+
+      <nav class="topbar__nav" aria-label="Primary menu sections">
+        <a href="#section-breakfast" class="topbar__link" data-jump-cat="breakfast">Breakfast</a>
+        <a href="#section-lunch" class="topbar__link" data-jump-cat="lunch">Lunch</a>
+        <a href="#section-fasting" class="topbar__link" data-jump-cat="fasting">Fasting</a>
+        <a href="#section-drinks" class="topbar__link" data-jump-cat="drinks">Drinks</a>
+        <a href="#section-extras" class="topbar__link" data-jump-cat="extras">Extras</a>
+        <a href="#story" class="topbar__link">Our Seed</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <button type="button" id="btn-lang-mode" class="btn-lang" title="Toggle English / Amharic display emphasis">
+          EN · አማ
+        </button>
+        <button type="button" id="btn-open-tray" class="btn-tray" aria-label="Open your table tray">
+          <span>Table Tray</span>
+          <span class="btn-tray__count" id="tray-count-top">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Staff Edit Mode Banner (Hidden unless Staff Mode is toggled on) -->
+  <div id="staff-banner" class="staff-banner" hidden>
+    <div class="container staff-banner__inner">
+      <span>Staff Menu Manager Active — Edit ETB prices, toggle availability (✓), or add dishes live.</span>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btn-add-new-dish" class="btn-detail" style="background:#153140; color:#F3EEE4; border-color:#153140;">+ Add New Item</button>
+        <button type="button" id="btn-export-menu" class="btn-detail" style="background:rgba(243,238,228,0.85);">Export JSON</button>
+        <button type="button" id="btn-reset-menu" class="btn-detail" style="background:rgba(243,238,228,0.85);">Reset Defaults</button>
+        <button type="button" id="btn-exit-staff" class="btn-detail" style="background:#fff;">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <p class="eyebrow">01 · THE LIVING MENU · ከሙን አዲስ</p>
+        <div class="hero__logo-stage">
+          <img src="assets/logo-primary-dark.png" alt="Kemun Addis Primary Wordmark" class="hero__primary-logo" />
+        </div>
+        <h1 class="hero__tagline">Every pot starts with a seed.</h1>
+        <p class="hero__lead">
+          Food that tastes like someone took their time. Toasted, ground, blended, and bloomed in kibe — cooked with patience and served with pride in the heart of Addis.
+        </p>
+
+        <div class="hero__meta-row">
+          <button type="button" id="btn-time-service" class="service-pill" title="Jump to current meal service">
+            <span class="service-pill__dot"></span>
+            <span id="time-service-label">Checking kitchen service…</span>
+          </button>
+          <a href="#menu-controls" class="hero__cta">Explore Menu</a>
+          <a href="#story" class="hero__cta-ghost">Seed Spice Scale</a>
+        </div>
+
+        <!-- The Cumin Line (Exact SVG proportions from Brand Guidelines p. 13 & p. 30) -->
+        <div class="cumin-line" aria-hidden="true">
+          <svg class="cumin-line__svg" viewBox="0 0 680 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="cumin-line__hairline" d="M6 11 L210 10.2 L210 11.8 Z" fill="#E7AB2D"/>
+            <path class="cumin-line__hairline" d="M674 11 L470 10.2 L470 11.8 Z" fill="#E7AB2D"/>
+            <g transform="translate(226,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(248,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(274,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(306,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(340,11) scale(1.25)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(374,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(406,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(432,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            <g transform="translate(454,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Brand Visual Card (Teff Weave + Gold Submark, matching Guidelines p. 40) -->
+      <aside class="hero__visual-card" aria-label="Kemun Addis Submark">
+        <img src="assets/submark-gold.png" alt="Kemun Addis K Submark" class="hero__submark" />
+        <div class="hero__visual-caption">
+          <strong>ከሙን · አዲስ</strong>
+          <span>Cumin from Addis, and cumin made new. All prices in Ethiopian Birr (ETB).</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Sticky Search, Filters & Category Navigation + Main Menu Workspace -->
+  <div class="menu-workspace">
+    <section id="menu-controls" class="controls-bar" aria-label="Menu search and filters">
+    <div class="container">
+      <div class="controls-bar__top">
+        <div class="search-box">
+          <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-box__input"
+            placeholder="Search dishes, Amharic (ክትፎ, ሽሮ), or ingredients…"
+            autocomplete="off"
+          />
+          <button type="button" id="btn-clear-search" class="search-box__clear" hidden aria-label="Clear search">&times;</button>
+        </div>
+
+        <div class="filter-tools">
+          <select id="spice-filter" class="filter-select" aria-label="Filter by spice level">
+            <option value="all">All Spice Levels</option>
+            <option value="1">1 · Mild</option>
+            <option value="2">2 · Warm</option>
+            <option value="3">3 · Spiced</option>
+            <option value="4">4 · Hot</option>
+            <option value="5">5 · Fire (Mitmita)</option>
+          </select>
+
+          <button type="button" id="filter-fasting" class="chip-toggle" aria-pressed="false">
+            Fasting / Vegan
+          </button>
+
+          <button type="button" id="filter-signature" class="chip-toggle" aria-pressed="false">
+            House Signatures
+          </button>
+
+          <div class="view-switch" role="group" aria-label="Display layout">
+            <button type="button" class="view-switch__btn is-active" data-view="cards">Cards</button>
+            <button type="button" class="view-switch__btn" data-view="list">List</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="category-tabs" class="cat-tabs" role="tablist" aria-label="Menu categories">
+        <!-- Populated dynamically by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Dynamic Menu Output -->
+  <main id="menu-root" class="menu-main container">
+    <!-- Dynamically populated by app.js -->
+  </main>
+  </div>
+
+  <!-- Brand Story & Spice Scale Band (Addis Night 30% Contrast Section) -->
+  <section id="story" class="story-band">
+    <div class="container story-band__grid">
+      <div>
+        <p class="eyebrow eyebrow--on-dark">02 · THE SEED IN EVERY POT</p>
+        <h2 class="story-band__title">In our kitchen, the seed is in every pot.</h2>
+        <p class="story-band__text">
+          Cumin rarely works alone. It travels inside the spice blends and warm niter kibbeh that start almost every Ethiopian dish — toasted, ground, blended, and bloomed slowly so every plate tastes like someone took their time.
+        </p>
+
+        <div class="blend-pills">
+          <div class="blend-card">
+            <div class="blend-card__am">ንጥር ቅቤ</div>
+            <div class="blend-card__en">Niter Kibbeh</div>
+            <div class="blend-card__note">Clarified butter simmered with cumin and aromatics.</div>
+          </div>
+          <div class="blend-card">
+            <div class="blend-card__am">በርበሬ</div>
+            <div class="blend-card__en">Berbere</div>
+            <div class="blend-card__note">The slow-cooked red chili blend behind every wot.</div>
+          </div>
+          <div class="blend-card">
+            <div class="blend-card__am">መከለሻ</div>
+            <div class="blend-card__en">Mekelesha</div>
+            <div class="blend-card__note">Finishing spice of cumin, cardamom, cloves &amp; nutmeg.</div>
+          </div>
+          <div class="blend-card">
+            <div class="blend-card__am">ሚጥሚጣ</div>
+            <div class="blend-card__en">Mitmita</div>
+            <div class="blend-card__note">Bird’s-eye chili with korerima for kitfo &amp; dipping.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spice-legend-card">
+        <p class="eyebrow eyebrow--on-dark">THE SPICE SCALE · CLICK TO FILTER</p>
+        <h3 class="spice-legend-card__title">Count seeds, not chilies.</h3>
+        <ul class="spice-legend-list" id="spice-legend-interactive">
+          <!-- Populated dynamically with exact 5-size growing seed icons -->
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div>
+        <img src="assets/logo-primary-light.png" alt="Kemun Addis" class="footer__logo" />
+        <p class="footer__quote">Warm · Proud · Precise · Unpretentious</p>
+        <p class="footer__meta">Kemun Addis · All prices in Ethiopian Birr (ETB). Live digital menu.</p>
+      </div>
+
+      <div class="footer__controls site-footer__actions">
+        <button type="button" id="btn-print-menu" class="btn-footer">Print Menu</button>
+        <button type="button" id="btn-toggle-staff" class="btn-footer">Staff Menu Manager</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Floating Tray Button -->
+  <div id="mobile-tray-bar" class="mobile-tray-bar">
+    <button type="button" id="btn-mobile-tray" class="btn-tray" style="width:100%; justify-content:space-between; padding:14px 20px; box-shadow:0 12px 28px rgba(15,36,48,0.28);">
+      <span>View Table Tray (<span id="mobile-tray-count">0</span>)</span>
+      <span id="mobile-tray-total">ETB 0</span>
+    </button>
+  </div>
+
+  <!-- Backdrop -->
+  <div id="backdrop" class="backdrop" hidden></div>
+
+  <!-- Dish Detail Modal -->
+  <div id="dish-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-dish-title" hidden>
+    <div class="modal__panel" id="dish-modal-content">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+
+  <!-- Staff Add/Edit Dish Modal -->
+  <div id="staff-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title" hidden>
+    <div class="modal__panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h2 id="staff-modal-title" style="font-family:var(--font-display); margin:0; font-size:26px; font-weight:400;">Add Menu Item</h2>
+        <button type="button" id="btn-close-staff-modal" class="btn-close btn-close--dark" aria-label="Close">&times;</button>
+      </div>
+      <form id="staff-add-form" style="display:flex; flex-direction:column; gap:12px;">
+        <label style="font-size:13px; font-weight:600;">
+          Category
+          <select name="category" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;">
+            <option value="breakfast">Breakfast Menu</option>
+            <option value="lunch">Lunch Menu</option>
+            <option value="fasting">Fasting Classics</option>
+            <option value="drinks">Drinks</option>
+            <option value="extras">Extras</option>
+          </select>
+        </label>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <label style="font-size:13px; font-weight:600;">
+            English Name
+            <input name="name" required placeholder="e.g. Doro Wot" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;" />
+          </label>
+          <label style="font-size:13px; font-weight:600;">
+            Amharic Name
+            <input name="amharic" placeholder="e.g. ዶሮ ወጥ" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;" />
+          </label>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <label style="font-size:13px; font-weight:600;">
+            Price (ETB)
+            <input name="price" type="number" min="1" step="5" required placeholder="900" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;" />
+          </label>
+          <label style="font-size:13px; font-weight:600;">
+            Spice Level (1–5 Seeds)
+            <select name="spice" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;">
+              <option value="1">1 · Mild</option>
+              <option value="2">2 · Warm</option>
+              <option value="3" selected>3 · Spiced</option>
+              <option value="4">4 · Hot</option>
+              <option value="5">5 · Fire (Mitmita)</option>
+            </select>
+          </label>
+        </div>
+        <label style="font-size:13px; font-weight:600;">
+          Description
+          <textarea name="description" rows="2" placeholder="Slow-cooked in berbere and niter kibe..." style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;"></textarea>
+        </label>
+        <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600;">
+          <input type="checkbox" name="fasting" />
+          Fasting / Plant-based item
+        </label>
+        <button type="submit" class="hero__cta" style="justify-content:center; margin-top:6px;">Save to Live Menu</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Table Tray Slide-Over Drawer -->
+  <aside id="tray-drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="tray-drawer-title" hidden>
+    <div class="drawer__header">
+      <div>
+        <p class="eyebrow eyebrow--on-dark" style="margin-bottom:2px;">YOUR TABLE · የእርስዎ ትዕዛዝ</p>
+        <h2 id="tray-drawer-title" class="drawer__title">Table Tray</h2>
+      </div>
+      <button type="button" id="btn-close-tray" class="btn-close" aria-label="Close Table Tray">&times;</button>
+    </div>
+
+    <div class="drawer__body" id="tray-body">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer__footer" id="tray-footer">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="menu-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
