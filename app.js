@@ -83,8 +83,41 @@
     btnExportMenu: document.getElementById('btn-export-menu'),
     btnResetMenu: document.getElementById('btn-reset-menu'),
     btnPrintMenu: document.getElementById('btn-print-menu'),
+    btnReplayWelcome: document.getElementById('btn-replay-welcome'),
+    welcomeSplash: document.getElementById('welcome-splash'),
+    btnSkipWelcome: document.getElementById('btn-skip-welcome'),
     toast: document.getElementById('toast')
   };
+
+  let splashTimer = null;
+
+  function dismissWelcomeSplash() {
+    if (!els.welcomeSplash || els.welcomeSplash.hidden) return;
+    clearTimeout(splashTimer);
+    els.welcomeSplash.classList.add('is-leaving');
+    setTimeout(() => {
+      if (els.welcomeSplash) els.welcomeSplash.hidden = true;
+    }, 480);
+  }
+
+  function runWelcomeSplash() {
+    if (!els.welcomeSplash) return;
+    const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      els.welcomeSplash.hidden = true;
+      return;
+    }
+    clearTimeout(splashTimer);
+    els.welcomeSplash.classList.remove('is-leaving');
+    els.welcomeSplash.hidden = false;
+    // Restart CSS animations cleanly for replay
+    const inner = els.welcomeSplash.querySelector('.welcome-splash__inner');
+    if (inner) {
+      const clone = inner.cloneNode(true);
+      inner.parentNode.replaceChild(clone, inner);
+    }
+    splashTimer = setTimeout(dismissWelcomeSplash, 2000);
+  }
 
   let toastTimer = null;
 
@@ -610,7 +643,13 @@
       ? pairingItems
       : state.menu.filter((m) => m.category === 'extras' && m.available).slice(0, 4);
 
+    let modalPhoto = null;
+    if (item.category === 'breakfast') modalPhoto = 'assets/buna-breakfast.jpg';
+    else if (['ln-kitfo', 'ln-gored-gored', 'ln-tibs-kitfo', 'ln-kemun-tibs', 'ln-awaze-tibs', 'ln-kemun-dekka'].includes(item.id)) modalPhoto = 'assets/kitfo-tibs.jpg';
+    else if (item.category === 'lunch' || item.category === 'fasting') modalPhoto = 'assets/hero-spread.jpg';
+
     els.dishModalContent.innerHTML = `
+      ${modalPhoto ? `<img src="${modalPhoto}" alt="${escapeHTML(item.name)}" class="modal__photo" />` : ''}
       <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
         <div>
           <p class="eyebrow">${escapeHTML(catObj ? catObj.eyebrow : item.category)}</p>
@@ -1005,12 +1044,31 @@
   });
 
   els.btnPrintMenu.addEventListener('click', () => window.print());
+  if (els.btnReplayWelcome) {
+    els.btnReplayWelcome.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      runWelcomeSplash();
+    });
+  }
+  if (els.welcomeSplash) {
+    els.welcomeSplash.addEventListener('click', dismissWelcomeSplash);
+  }
+  document.addEventListener('click', (e) => {
+    const heroOrGalleryDish = e.target.closest('.hero__photo-frame [data-open-dish], .gallery-strip [data-open-dish]');
+    if (heroOrGalleryDish) {
+      openDishModal(heroOrGalleryDish.dataset.openDish);
+    }
+  });
   els.backdrop.addEventListener('click', closeAllOverlays);
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeAllOverlays();
+    if (e.key === 'Escape') {
+      dismissWelcomeSplash();
+      closeAllOverlays();
+    }
   });
 
   // Initial Render
+  runWelcomeSplash();
   updateServiceWindow();
   setStaffMode(state.staffMode);
   renderSpiceLegend();

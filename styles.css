@@ -122,6 +122,161 @@ a {
 }
 
 /* ==========================================================================
+   2-Second Welcoming Splash Transition (Guidelines p. 32: Draw -> Grow -> Rise)
+   ========================================================================== */
+.welcome-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--addis-night);
+  color: var(--netela);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
+}
+
+.welcome-splash.is-leaving {
+  opacity: 0;
+  transform: translateY(-16px);
+  pointer-events: none;
+}
+
+.welcome-splash[hidden] {
+  display: none;
+}
+
+.welcome-splash__inner {
+  width: 100%;
+  max-width: 540px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.welcome-splash__logo {
+  width: min(380px, 82vw);
+  height: auto;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: splashLogoRise 0.65s var(--ease-out) 0.52s forwards;
+}
+
+.welcome-splash__cumin {
+  width: min(460px, 90vw);
+  margin: 14px 0 18px;
+}
+
+.welcome-splash__cumin svg {
+  width: 100%;
+  height: 22px;
+  overflow: visible;
+}
+
+.splash-hairline {
+  opacity: 0;
+  transform-box: fill-box;
+  animation: splashDraw 0.48s var(--ease-out) 0.05s forwards;
+}
+
+.splash-hairline--left {
+  transform-origin: left center;
+}
+
+.splash-hairline--right {
+  transform-origin: right center;
+}
+
+.splash-seed {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: splashSeedGrow 0.4s var(--ease-out) forwards;
+}
+
+.splash-seed--1 { animation-delay: 0.25s; }
+.splash-seed--2 { animation-delay: 0.34s; }
+.splash-seed--3 { animation-delay: 0.43s; }
+.splash-seed--4 { animation-delay: 0.52s; }
+.splash-seed--5 { animation-delay: 0.60s; }
+
+.welcome-splash__greeting {
+  margin: 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 15px;
+  color: rgba(243, 238, 228, 0.88);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: splashLogoRise 0.55s var(--ease-out) 0.85s forwards;
+}
+
+.welcome-splash__am {
+  font-family: var(--font-am-head);
+  font-size: 22px;
+  color: var(--kemun-gold);
+}
+
+.welcome-splash__bar {
+  width: 180px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(243, 238, 228, 0.14);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.welcome-splash__bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--kemun-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: splashProgress 2s linear forwards;
+}
+
+.welcome-splash__skip {
+  background: transparent;
+  border: 1px solid rgba(243, 238, 228, 0.26);
+  color: rgba(243, 238, 228, 0.84);
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s var(--ease-out);
+}
+
+.welcome-splash__skip:hover {
+  border-color: var(--kemun-gold);
+  color: var(--kemun-gold);
+}
+
+@keyframes splashDraw {
+  from { opacity: 0; transform: scaleX(0); }
+  to { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes splashSeedGrow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes splashLogoRise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes splashProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ==========================================================================
    Top Navigation Bar (Per Brand Guidelines p. 40: Addis Night bar + Compact Logo)
    ========================================================================== */
 .topbar {
@@ -381,49 +536,142 @@ a {
   background: rgba(21, 49, 64, 0.04);
 }
 
-/* Right Hero Panel (Matches Website Mockup on Brand Guidelines Page 40!) */
-.hero__visual-card {
-  position: relative;
+/* Right Hero Photo Frame (Teff photo mat + Overhead Spread + Gold Submark) */
+.hero__photo-frame {
+  background: var(--teff);
+  padding: 14px;
   border-radius: var(--radius-lg);
-  background-color: var(--teff);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='%23F3EEE4' fill-opacity='0.42'%3E%3Cpath d='M12 4c3 3 3 9 0 12-3-3-3-9 0-12zm24 0c3 3 3 9 0 12-3-3-3-9 0-12zM4 12c3-3 9-3 12 0-3 3-9 3-12 0zm24 0c3-3 9-3 12 0-3 3-9 3-12 0zM12 28c3 3 3 9 0 12-3-3-3-9 0-12zm24 0c3 3 3 9 0 12-3-3-3-9 0-12zM4 36c3-3 9-3 12 0-3 3-9 3-12 0zm24 0c3-3 9-3 12 0-3 3-9 3-12 0z'/%3E%3C/g%3E%3C/svg%3E");
-  padding: 36px 28px;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(21, 49, 64, 0.10);
+}
+
+.hero__photo-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--addis-night);
+}
+
+.hero__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.hero__photo-frame:hover .hero__photo {
+  transform: scale(1.03);
+}
+
+.hero__submark-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  box-shadow: 0 10px 24px rgba(15, 36, 48, 0.35);
+}
+
+.hero__photo-caption {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 280px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 6px 4px;
+}
+
+.hero__photo-caption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 400;
+  color: var(--addis-night);
+}
+
+.hero__photo-caption span {
+  display: block;
+  font-size: 13px;
+  color: var(--addis-night-80);
+}
+
+/* Editorial Kitchen Photography Strip */
+.gallery-strip {
+  padding: 26px 0;
+  background: var(--netela);
+  border-bottom: 1px solid var(--addis-night-10);
+}
+
+.gallery-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 780px) {
+  .gallery-strip__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.gallery-card {
+  position: relative;
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--addis-night);
+  text-align: left;
   box-shadow: var(--shadow-soft);
 }
 
-.hero__submark {
-  width: 112px;
-  height: 112px;
-  border-radius: 50%;
-  box-shadow: 0 14px 32px rgba(21, 49, 64, 0.22);
-  margin-bottom: 18px;
+.gallery-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-out);
 }
 
-.hero__visual-caption {
-  background: rgba(243, 238, 228, 0.94);
-  padding: 12px 18px;
+.gallery-card:hover .gallery-card__img {
+  transform: scale(1.04);
+}
+
+.gallery-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(21, 49, 64, 0.88) 0%, rgba(21, 49, 64, 0.25) 55%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px 18px;
+  color: var(--netela);
+}
+
+.gallery-card__tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--kemun-gold);
+  margin-bottom: 3px;
+}
+
+.gallery-card__overlay strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* Dish Modal Photo */
+.modal__photo {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(21, 49, 64, 0.08);
-  max-width: 280px;
-}
-
-.hero__visual-caption strong {
-  display: block;
-  font-family: var(--font-am-head);
-  font-size: 16px;
-  color: var(--addis-night);
-  margin-bottom: 2px;
-}
-
-.hero__visual-caption span {
-  font-size: 13px;
-  color: var(--addis-night-80);
+  margin-bottom: 16px;
 }
 
 /* ==========================================================================

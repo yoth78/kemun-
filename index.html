@@ -16,6 +16,36 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 2-Second Welcoming Splash Transition (Brand Guidelines p. 32: Draw -> Grow -> Arrive & Rise) -->
+  <div id="welcome-splash" class="welcome-splash" role="region" aria-label="Welcome to Kemun Addis">
+    <div class="welcome-splash__inner">
+      <img src="assets/logo-primary-light.png" alt="Kemun Addis" class="welcome-splash__logo" />
+
+      <div class="welcome-splash__cumin" aria-hidden="true">
+        <svg viewBox="0 0 680 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="splash-hairline splash-hairline--left" d="M6 11 L210 10.2 L210 11.8 Z" fill="#E7AB2D"/>
+          <path class="splash-hairline splash-hairline--right" d="M674 11 L470 10.2 L470 11.8 Z" fill="#E7AB2D"/>
+          <g class="splash-seed splash-seed--1" transform="translate(226,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--2" transform="translate(248,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--3" transform="translate(274,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--4" transform="translate(306,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--5" transform="translate(340,11) scale(1.25)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--4" transform="translate(374,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--3" transform="translate(406,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--2" transform="translate(432,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+          <g class="splash-seed splash-seed--1" transform="translate(454,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+        </svg>
+      </div>
+
+      <p class="welcome-splash__greeting">
+        <span class="welcome-splash__am">እንኳን ደህና መጡ</span>
+        <span>Welcome · Every pot starts with a seed.</span>
+      </p>
+      <div class="welcome-splash__bar" aria-hidden="true"><span></span></div>
+      <button type="button" id="btn-skip-welcome" class="welcome-splash__skip">Enter Menu</button>
+    </div>
+  </div>
+
   <!-- Sticky Top Bar: Addis Night + Compact Reversed Logo (Brand Guidelines p. 40) -->
   <header class="topbar">
     <div class="container topbar__inner">
@@ -97,14 +127,51 @@
         </div>
       </div>
 
-      <!-- Brand Visual Card (Teff Weave + Gold Submark, matching Guidelines p. 40) -->
-      <aside class="hero__visual-card" aria-label="Kemun Addis Submark">
-        <img src="assets/submark-gold.png" alt="Kemun Addis K Submark" class="hero__submark" />
-        <div class="hero__visual-caption">
-          <strong>ከሙን · አዲስ</strong>
-          <span>Cumin from Addis, and cumin made new. All prices in Ethiopian Birr (ETB).</span>
+      <!-- Brand Visual Photo Frame (Teff photo mat + Overhead Spread + Gold Submark) -->
+      <aside class="hero__photo-frame" aria-label="Kemun Addis Signature Spread">
+        <div class="hero__photo-wrap">
+          <img src="assets/hero-spread.jpg" alt="Kemun Addis traditional Ethiopian injera spread with wots, tibs, kitfo, and ayb" class="hero__photo" />
+          <img src="assets/submark-gold.png" alt="Kemun Addis K Submark" class="hero__submark-badge" />
+        </div>
+        <div class="hero__photo-caption">
+          <div>
+            <strong>ከሙን ልዩ ገበታ · The Kemun Spread</strong>
+            <span>Slow-cooked wots, sizzling tibs, and warm teff injera.</span>
+          </div>
+          <button type="button" class="btn-detail" data-open-dish="ln-kemun-combo-1">View Platter</button>
         </div>
       </aside>
+    </div>
+  </section>
+
+  <!-- Editorial Kitchen Photography Strip (Guidelines p. 31: The Spread, The Hands, The Seed) -->
+  <section class="gallery-strip" aria-label="From the Kemun Addis Kitchen">
+    <div class="container">
+      <div class="gallery-strip__grid">
+        <button type="button" class="gallery-card" data-open-dish="bk-special-breakfast">
+          <img src="assets/buna-breakfast.jpg" alt="Ethiopian breakfast firfir with eggs, honey, and buna coffee" class="gallery-card__img" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__tag">MORNING TABLE · ቁርስ</span>
+            <strong>Firfir, Honey &amp; Buna</strong>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" data-open-dish="ln-tibs-kitfo">
+          <img src="assets/kitfo-tibs.jpg" alt="Kitfo with niter kibbeh, sizzling beef tibs, ayb, and mitmita" class="gallery-card__img" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__tag">FROM THE GRILL · ጥብስ እና ክትፎ</span>
+            <strong>Kitfo &amp; Sizzling Tibs</strong>
+          </div>
+        </button>
+
+        <button type="button" class="gallery-card" data-open-dish="fs-fasting-combo">
+          <img src="assets/hero-spread.jpg" alt="Overhead Ethiopian beyaynetu feast platter with misir, shiro, and ater kik" class="gallery-card__img" />
+          <div class="gallery-card__overlay">
+            <span class="gallery-card__tag">SHARING &amp; FASTING · የጾም ኮምቦ</span>
+            <strong>The Kemun Feast Platter</strong>
+          </div>
+        </button>
+      </div>
     </div>
   </section>
 
@@ -219,6 +286,7 @@
       </div>
 
       <div class="footer__controls site-footer__actions">
+        <button type="button" id="btn-replay-welcome" class="btn-footer">Replay Welcome</button>
         <button type="button" id="btn-print-menu" class="btn-footer">Print Menu</button>
         <button type="button" id="btn-toggle-staff" class="btn-footer">Staff Menu Manager</button>
       </div>
