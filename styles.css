@@ -333,7 +333,8 @@ a {
 }
 
 .topbar__link:hover,
-.topbar__link:focus-visible {
+.topbar__link:focus-visible,
+.topbar__link.is-active {
   color: var(--kemun-gold);
 }
 
@@ -403,12 +404,52 @@ a {
 /* ==========================================================================
    Hero Section (Clean quiet zone for Primary Logo + Umbel + Cumin Line Motion)
    ========================================================================== */
+.page-view {
+  animation: pageFadeIn 0.36s var(--ease-out) forwards;
+}
+
+.page-view[hidden] {
+  display: none;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .hero {
   position: relative;
   background: var(--netela);
   padding: 56px 0 44px;
   overflow: hidden;
   border-bottom: 1px solid var(--addis-night-10);
+}
+
+.hero--cover {
+  min-height: calc(100vh - 77px);
+  display: flex;
+  align-items: center;
+  border-bottom: none;
+}
+
+.menu-page-bar {
+  background: var(--netela-muted);
+  border-bottom: 1px solid var(--addis-night-10);
+  padding: 12px 0;
+}
+
+.menu-page-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .hero__grid {
@@ -442,16 +483,6 @@ a {
 .hero__primary-logo {
   width: 100%;
   height: auto;
-  opacity: 0;
-  transform: translateY(10px);
-  animation: logoRise 0.8s var(--ease-out) 0.15s forwards;
-}
-
-@keyframes logoRise {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 .hero__tagline {
@@ -596,73 +627,174 @@ a {
   color: var(--addis-night-80);
 }
 
-/* Editorial Kitchen Photography Strip */
-.gallery-strip {
-  padding: 26px 0;
+/* Meal Classification Picture Cards (Breakfast · Lunch · Dinner) */
+.meal-strip {
+  padding: 28px 0 32px;
   background: var(--netela);
   border-bottom: 1px solid var(--addis-night-10);
 }
 
-.gallery-strip__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+.meal-strip__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-@media (max-width: 780px) {
-  .gallery-strip__grid {
+.meal-strip__title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 400;
+  margin: 6px 0 0;
+  color: var(--addis-night);
+}
+
+.meal-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .meal-strip__grid {
     grid-template-columns: 1fr;
   }
 }
 
-.gallery-card {
+.meal-card {
   position: relative;
-  border: none;
-  padding: 0;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background: var(--addis-night);
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  border: 2px solid rgba(21, 49, 64, 0.12);
+  background: var(--netela-card);
   text-align: left;
   box-shadow: var(--shadow-soft);
+  transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), background-color 0.25s var(--ease-out);
 }
 
-.gallery-card__img {
+.meal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--addis-night);
+  box-shadow: var(--shadow-lift);
+}
+
+.meal-card.is-active {
+  border-color: var(--kemun-gold);
+  background: var(--addis-night);
+  color: var(--netela);
+  box-shadow: var(--shadow-lift);
+}
+
+.meal-card__media {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--addis-night);
+}
+
+.meal-card__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease-out);
+  transition: transform 0.55s var(--ease-out);
 }
 
-.gallery-card:hover .gallery-card__img {
+.meal-card:hover .meal-card__img {
   transform: scale(1.04);
 }
 
-.gallery-card__overlay {
+.meal-card__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(21, 49, 64, 0.88) 0%, rgba(21, 49, 64, 0.25) 55%, transparent 100%);
+  background: linear-gradient(to top, rgba(21, 49, 64, 0.84) 0%, rgba(21, 49, 64, 0.18) 55%, transparent 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 16px 18px;
+  padding: 14px 16px;
   color: var(--netela);
 }
 
-.gallery-card__tag {
+.meal-card__badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(21, 49, 64, 0.88);
+  color: var(--netela);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.meal-card.is-active .meal-card__badge {
+  background: var(--kemun-gold);
+  color: var(--addis-night);
+}
+
+.meal-card__eyebrow {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--kemun-gold);
   margin-bottom: 3px;
 }
 
-.gallery-card__overlay strong {
+.meal-card__headline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meal-card__headline strong {
   font-family: var(--font-display);
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.1;
+}
+
+.meal-card__am {
+  font-family: var(--font-am-head);
+  font-size: 18px;
+  color: rgba(243, 238, 228, 0.90);
+}
+
+.meal-card__body {
+  padding: 12px 6px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meal-card__hours {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+.meal-card.is-active .meal-card__hours {
+  color: var(--kemun-gold);
+}
+
+.meal-card__desc {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--addis-night-80);
+  margin: 0;
+}
+
+.meal-card.is-active .meal-card__desc {
+  color: rgba(243, 238, 228, 0.85);
 }
 
 /* Dish Modal Photo */

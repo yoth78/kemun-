@@ -86,8 +86,74 @@
     btnReplayWelcome: document.getElementById('btn-replay-welcome'),
     welcomeSplash: document.getElementById('welcome-splash'),
     btnSkipWelcome: document.getElementById('btn-skip-welcome'),
+    homePage: document.getElementById('home-page'),
+    menuPage: document.getElementById('menu-page'),
+    btnEnterMenu: document.getElementById('btn-enter-menu'),
+    btnEnterSpice: document.getElementById('btn-enter-spice'),
+    btnBackHome: document.getElementById('btn-back-home'),
+    btnGoHome: document.getElementById('btn-go-home'),
+    mealGrid: document.getElementById('meal-classification-grid'),
+    btnShowAllMeals: document.getElementById('btn-show-all-meals'),
+    navHomeLink: document.querySelector('[data-nav-home]'),
+    navStoryLink: document.querySelector('[data-jump-story]'),
     toast: document.getElementById('toast')
   };
+
+  function setActiveTopNav(activeSelector) {
+    document.querySelectorAll('.topbar__link').forEach((a) => a.classList.remove('is-active'));
+    if (activeSelector) {
+      const el = document.querySelector(activeSelector);
+      if (el) el.classList.add('is-active');
+    }
+  }
+
+  function showHomePage({ updateHash = true } = {}) {
+    if (els.homePage) els.homePage.hidden = false;
+    if (els.menuPage) els.menuPage.hidden = true;
+    setActiveTopNav('[data-nav-home]');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (updateHash && window.location.hash !== '#home') {
+      history.pushState(null, '', '#home');
+    }
+  }
+
+  function showMenuPage({ category = null, scrollTargetId = null, updateHash = true } = {}) {
+    if (category !== null) {
+      state.activeCategory = category;
+      renderMenu();
+    }
+    if (els.homePage) els.homePage.hidden = true;
+    if (els.menuPage) els.menuPage.hidden = false;
+
+    if (scrollTargetId === 'story') {
+      setActiveTopNav('[data-jump-story]');
+    } else if (scrollTargetId && scrollTargetId.startsWith('section-')) {
+      const cat = scrollTargetId.replace('section-', '');
+      setActiveTopNav(`[data-jump-cat="${cat}"]`);
+    } else if (category && category !== 'all') {
+      setActiveTopNav(`[data-jump-cat="${category}"]`);
+    } else {
+      setActiveTopNav(null);
+    }
+
+    if (updateHash) {
+      const nextHash = scrollTargetId === 'story' ? '#story' : '#menu';
+      if (window.location.hash !== nextHash) {
+        history.pushState(null, '', nextHash);
+      }
+    }
+
+    requestAnimationFrame(() => {
+      if (scrollTargetId) {
+        const target = document.getElementById(scrollTargetId);
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    });
+  }
 
   let splashTimer = null;
 
@@ -202,17 +268,65 @@
 
   function updateServiceWindow() {
     const hour = new Date().getHours();
-    let label = 'Midday Service · Lunch & Fasting Classics';
+    let label = 'Midday Service · Lunch Menu';
     let targetCat = 'lunch';
     if (hour >= 5 && hour < 11) {
-      label = 'Morning Service · Breakfast Menu Active';
+      label = 'Morning Service · Breakfast Menu';
       targetCat = 'breakfast';
     } else if (hour >= 17 || hour < 5) {
-      label = 'Evening Table · Lunch, Kitfo & Warm Drinks';
-      targetCat = 'lunch';
+      label = 'Evening Service · Dinner Menu';
+      targetCat = 'dinner';
     }
     els.timeServiceLabel.textContent = label;
     els.btnTimeService.dataset.targetCat = targetCat;
+  }
+
+  function matchesCategory(item, cat) {
+    if (cat === 'all') return true;
+    if (cat === 'lunch' || cat === 'dinner') {
+      return item.category === 'lunch' || item.category === 'fasting';
+    }
+    return item.category === cat;
+  }
+
+  function renderMealClassifications() {
+    if (!els.mealGrid || !window.KEMUN_MEAL_CLASSIFICATIONS) return;
+    const matchingAll = state.menu.filter(matchesNonCategoryFilters);
+
+    els.mealGrid.innerHTML = window.KEMUN_MEAL_CLASSIFICATIONS.map((meal) => {
+      const isActive = state.activeCategory === meal.id;
+      const count = matchingAll.filter((i) => matchesCategory(i, meal.id)).length;
+      const title = state.langMode === 'am-en' ? meal.amharic : meal.title;
+      const secondary = state.langMode === 'am-en' ? meal.title : meal.amharic;
+
+      return `
+        <button
+          type="button"
+          class="meal-card ${isActive ? 'is-active' : ''}"
+          data-meal-select="${meal.id}"
+          aria-pressed="${isActive}">
+          <div class="meal-card__media">
+            <img src="${meal.image}" alt="${escapeHTML(meal.imageAlt)}" class="meal-card__img" />
+            <span class="meal-card__badge">${isActive ? 'Selected · ' : ''}${count} dishes</span>
+            <div class="meal-card__scrim">
+              <span class="meal-card__eyebrow">${escapeHTML(meal.eyebrow)}</span>
+              <div class="meal-card__headline">
+                <strong>${escapeHTML(title)}</strong>
+                <span class="meal-card__am">${escapeHTML(secondary)}</span>
+              </div>
+            </div>
+          </div>
+          <div class="meal-card__body">
+            <span class="meal-card__hours">${escapeHTML(meal.hours)}</span>
+            <p class="meal-card__desc">${escapeHTML(meal.subtitle)}</p>
+          </div>
+        </button>
+      `;
+    }).join('');
+
+    if (els.btnShowAllMeals) {
+      els.btnShowAllMeals.hidden = state.activeCategory === 'all';
+    }
   }
 
   function matchesNonCategoryFilters(item) {
@@ -237,11 +351,29 @@
     const matchingAll = state.menu.filter(matchesNonCategoryFilters);
     const tabs = [
       { id: 'all', title: 'All Menu', amharic: 'ሁሉም', count: matchingAll.length },
-      ...window.KEMUN_CATEGORIES.map((c) => ({
+      {
+        id: 'breakfast',
+        title: 'Breakfast',
+        amharic: 'ቁርስ',
+        count: matchingAll.filter((i) => matchesCategory(i, 'breakfast')).length
+      },
+      {
+        id: 'lunch',
+        title: 'Lunch',
+        amharic: 'ምሳ',
+        count: matchingAll.filter((i) => matchesCategory(i, 'lunch')).length
+      },
+      {
+        id: 'dinner',
+        title: 'Dinner',
+        amharic: 'እራት',
+        count: matchingAll.filter((i) => matchesCategory(i, 'dinner')).length
+      },
+      ...window.KEMUN_CATEGORIES.filter((c) => ['fasting', 'drinks', 'extras'].includes(c.id)).map((c) => ({
         id: c.id,
         title: c.title.replace(' Menu', ''),
         amharic: c.amharic,
-        count: matchingAll.filter((i) => i.category === c.id).length
+        count: matchingAll.filter((i) => matchesCategory(i, c.id)).length
       }))
     ];
 
@@ -367,10 +499,11 @@
   }
 
   function renderMenu() {
+    renderMealClassifications();
     renderCategoryTabs();
 
     const filtered = state.menu.filter((item) => {
-      if (state.activeCategory !== 'all' && item.category !== state.activeCategory) return false;
+      if (!matchesCategory(item, state.activeCategory)) return false;
       return matchesNonCategoryFilters(item);
     });
 
@@ -414,10 +547,23 @@
 
     const categoriesToShow = window.KEMUN_CATEGORIES.filter((cat) =>
       filtered.some((item) => item.category === cat.id)
-    );
+    ).map((cat) => {
+      if (state.activeCategory === 'dinner' && cat.id === 'lunch') {
+        return {
+          ...cat,
+          id: 'dinner',
+          sourceCategoryId: 'lunch',
+          eyebrow: 'EVENING TABLE · እራት',
+          title: 'Dinner Menu',
+          amharic: 'የእራት ዝርዝር',
+          subtitle: 'Candlelit platters, sizzling tibs, minced kitfo, and patient slow-simmered wots.'
+        };
+      }
+      return { ...cat, sourceCategoryId: cat.id };
+    });
 
     categoriesToShow.forEach((cat, idx) => {
-      const catItems = filtered.filter((item) => item.category === cat.id);
+      const catItems = filtered.filter((item) => item.category === cat.sourceCategoryId);
       if (idx > 0) {
         html += renderShortCuminLine();
       }
@@ -645,8 +791,11 @@
 
     let modalPhoto = null;
     if (item.category === 'breakfast') modalPhoto = 'assets/buna-breakfast.jpg';
-    else if (['ln-kitfo', 'ln-gored-gored', 'ln-tibs-kitfo', 'ln-kemun-tibs', 'ln-awaze-tibs', 'ln-kemun-dekka'].includes(item.id)) modalPhoto = 'assets/kitfo-tibs.jpg';
-    else if (item.category === 'lunch' || item.category === 'fasting') modalPhoto = 'assets/hero-spread.jpg';
+    else if (['ln-kitfo', 'ln-gored-gored', 'ln-tibs-kitfo', 'ln-kemun-tibs', 'ln-awaze-tibs', 'ln-kemun-dekka'].includes(item.id)) {
+      modalPhoto = state.activeCategory === 'dinner' ? 'assets/dinner-table.jpg' : 'assets/kitfo-tibs.jpg';
+    } else if (item.category === 'lunch' || item.category === 'fasting') {
+      modalPhoto = state.activeCategory === 'dinner' ? 'assets/dinner-table.jpg' : 'assets/hero-spread.jpg';
+    }
 
     els.dishModalContent.innerHTML = `
       ${modalPhoto ? `<img src="${modalPhoto}" alt="${escapeHTML(item.name)}" class="modal__photo" />` : ''}
@@ -798,21 +947,84 @@
     renderMenu();
   });
 
+  if (els.btnEnterMenu) {
+    els.btnEnterMenu.addEventListener('click', () => {
+      showMenuPage({ category: 'all' });
+    });
+  }
+
+  if (els.btnEnterSpice) {
+    els.btnEnterSpice.addEventListener('click', () => {
+      showMenuPage({ scrollTargetId: 'story' });
+    });
+  }
+
+  if (els.btnBackHome) {
+    els.btnBackHome.addEventListener('click', () => showHomePage());
+  }
+
+  if (els.btnGoHome) {
+    els.btnGoHome.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHomePage();
+    });
+  }
+
+  if (els.navHomeLink) {
+    els.navHomeLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showHomePage();
+    });
+  }
+
+  if (els.navStoryLink) {
+    els.navStoryLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showMenuPage({ scrollTargetId: 'story' });
+    });
+  }
+
+  if (els.mealGrid) {
+    els.mealGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-meal-select]');
+      if (!card) return;
+      const mealId = card.dataset.mealSelect;
+      state.activeCategory = state.activeCategory === mealId ? 'all' : mealId;
+      renderMenu();
+      const controls = document.getElementById('menu-controls');
+      if (controls) controls.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
+  if (els.btnShowAllMeals) {
+    els.btnShowAllMeals.addEventListener('click', () => {
+      state.activeCategory = 'all';
+      renderMenu();
+    });
+  }
+
   document.querySelectorAll('[data-jump-cat]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      state.activeCategory = 'all';
-      renderMenu();
-      const target = document.getElementById(`section-${link.dataset.jumpCat}`);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
+      const cat = link.dataset.jumpCat;
+      if (cat === 'dinner') {
+        showMenuPage({ category: 'dinner', scrollTargetId: 'section-dinner' });
+      } else {
+        showMenuPage({ category: 'all', scrollTargetId: `section-${cat}` });
+      }
     });
   });
 
   els.btnTimeService.addEventListener('click', () => {
     const cat = els.btnTimeService.dataset.targetCat || 'lunch';
-    state.activeCategory = cat;
-    renderMenu();
-    document.getElementById('menu-controls').scrollIntoView({ behavior: 'smooth' });
+    showMenuPage({ category: cat });
+  });
+
+  window.addEventListener('hashchange', () => {
+    const h = window.location.hash;
+    if (h === '#menu') showMenuPage({ updateHash: false });
+    else if (h === '#story') showMenuPage({ scrollTargetId: 'story', updateHash: false });
+    else if (h === '#home' || h === '') showHomePage({ updateHash: false });
   });
 
   els.spiceLegend.addEventListener('click', (e) => {
@@ -1054,9 +1266,9 @@
     els.welcomeSplash.addEventListener('click', dismissWelcomeSplash);
   }
   document.addEventListener('click', (e) => {
-    const heroOrGalleryDish = e.target.closest('.hero__photo-frame [data-open-dish], .gallery-strip [data-open-dish]');
-    if (heroOrGalleryDish) {
-      openDishModal(heroOrGalleryDish.dataset.openDish);
+    const heroDish = e.target.closest('.hero__photo-frame [data-open-dish]');
+    if (heroDish) {
+      openDishModal(heroDish.dataset.openDish);
     }
   });
   els.backdrop.addEventListener('click', closeAllOverlays);
@@ -1073,4 +1285,11 @@
   setStaffMode(state.staffMode);
   renderSpiceLegend();
   renderTray();
+  if (window.location.hash === '#menu') {
+    showMenuPage({ updateHash: false });
+  } else if (window.location.hash === '#story') {
+    showMenuPage({ scrollTargetId: 'story', updateHash: false });
+  } else {
+    showHomePage({ updateHash: false });
+  }
 })();

@@ -49,17 +49,19 @@
   <!-- Sticky Top Bar: Addis Night + Compact Reversed Logo (Brand Guidelines p. 40) -->
   <header class="topbar">
     <div class="container topbar__inner">
-      <a href="#top" class="topbar__brand" aria-label="Kemun Addis Home">
+      <a href="#home" id="btn-go-home" class="topbar__brand" aria-label="Kemun Addis Home">
         <img src="assets/logo-compact-light.png" alt="Kemun Addis" class="topbar__logo" />
       </a>
 
       <nav class="topbar__nav" aria-label="Primary menu sections">
+        <a href="#home" class="topbar__link is-active" data-nav-home>Home</a>
         <a href="#section-breakfast" class="topbar__link" data-jump-cat="breakfast">Breakfast</a>
         <a href="#section-lunch" class="topbar__link" data-jump-cat="lunch">Lunch</a>
+        <a href="#section-dinner" class="topbar__link" data-jump-cat="dinner">Dinner</a>
         <a href="#section-fasting" class="topbar__link" data-jump-cat="fasting">Fasting</a>
         <a href="#section-drinks" class="topbar__link" data-jump-cat="drinks">Drinks</a>
         <a href="#section-extras" class="topbar__link" data-jump-cat="extras">Extras</a>
-        <a href="#story" class="topbar__link">Our Seed</a>
+        <a href="#story" class="topbar__link" data-jump-story>Our Seed</a>
       </nav>
 
       <div class="topbar__actions">
@@ -87,93 +89,91 @@
     </div>
   </div>
 
-  <!-- Hero Section -->
-  <section id="top" class="hero">
-    <div class="container hero__grid">
-      <div class="hero__content">
-        <p class="eyebrow">01 · THE LIVING MENU · ከሙን አዲስ</p>
-        <div class="hero__logo-stage">
-          <img src="assets/logo-primary-dark.png" alt="Kemun Addis Primary Wordmark" class="hero__primary-logo" />
-        </div>
-        <h1 class="hero__tagline">Every pot starts with a seed.</h1>
-        <p class="hero__lead">
-          Food that tastes like someone took their time. Toasted, ground, blended, and bloomed in kibe — cooked with patience and served with pride in the heart of Addis.
-        </p>
+  <!-- FIRST PAGE: Landing / Cover View -->
+  <div id="home-page" class="page-view">
+    <!-- Hero Section -->
+    <section id="top" class="hero hero--cover">
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <p class="eyebrow">01 · THE LIVING MENU · ከሙን አዲስ</p>
+          <div class="hero__logo-stage">
+            <img src="assets/logo-primary-dark.png" alt="Kemun Addis Primary Wordmark" class="hero__primary-logo" />
+          </div>
+          <h1 class="hero__tagline">Every pot starts with a seed.</h1>
+          <p class="hero__lead">
+            Food that tastes like someone took their time. Toasted, ground, blended, and bloomed in kibe — cooked with patience and served with pride in the heart of Addis.
+          </p>
 
-        <div class="hero__meta-row">
-          <button type="button" id="btn-time-service" class="service-pill" title="Jump to current meal service">
-            <span class="service-pill__dot"></span>
-            <span id="time-service-label">Checking kitchen service…</span>
-          </button>
-          <a href="#menu-controls" class="hero__cta">Explore Menu</a>
-          <a href="#story" class="hero__cta-ghost">Seed Spice Scale</a>
+          <div class="hero__meta-row">
+            <button type="button" id="btn-time-service" class="service-pill" title="Open menu for current meal service">
+              <span class="service-pill__dot"></span>
+              <span id="time-service-label">Checking kitchen service…</span>
+            </button>
+            <button type="button" id="btn-enter-menu" class="hero__cta">Explore Menu</button>
+            <button type="button" id="btn-enter-spice" class="hero__cta-ghost">Seed Spice Scale</button>
+          </div>
+
+          <!-- The Cumin Line (Exact SVG proportions from Brand Guidelines p. 13 & p. 30) -->
+          <div class="cumin-line" aria-hidden="true">
+            <svg class="cumin-line__svg" viewBox="0 0 680 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="cumin-line__hairline" d="M6 11 L210 10.2 L210 11.8 Z" fill="#E7AB2D"/>
+              <path class="cumin-line__hairline" d="M674 11 L470 10.2 L470 11.8 Z" fill="#E7AB2D"/>
+              <g transform="translate(226,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(248,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(274,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(306,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(340,11) scale(1.25)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(374,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(406,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(432,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+              <g transform="translate(454,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
+            </svg>
+          </div>
         </div>
 
-        <!-- The Cumin Line (Exact SVG proportions from Brand Guidelines p. 13 & p. 30) -->
-        <div class="cumin-line" aria-hidden="true">
-          <svg class="cumin-line__svg" viewBox="0 0 680 22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path class="cumin-line__hairline" d="M6 11 L210 10.2 L210 11.8 Z" fill="#E7AB2D"/>
-            <path class="cumin-line__hairline" d="M674 11 L470 10.2 L470 11.8 Z" fill="#E7AB2D"/>
-            <g transform="translate(226,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(248,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(274,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(306,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(340,11) scale(1.25)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(374,11) scale(1.06)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(406,11) scale(0.78)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(432,11) scale(0.58)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-            <g transform="translate(454,11) scale(0.45)"><path d="M-12 0C-6 -3.5 6 -3.5 12 0C6 3.5 -6 3.5 -12 0Z" fill="#E7AB2D"/><path d="M-9 -2.3C-3 -4.6 3 -4.6 9 -2.3C3 -3.4 -3 -3.4 -9 -2.3Z" fill="#E7AB2D"/><path d="M-9 2.3C-3 4.6 3 4.6 9 2.3C3 3.4 -3 3.4 -9 2.3Z" fill="#E7AB2D"/></g>
-          </svg>
-        </div>
+        <!-- Brand Visual Photo Frame (Teff photo mat + Overhead Spread + Gold Submark) -->
+        <aside class="hero__photo-frame" aria-label="Kemun Addis Signature Spread">
+          <div class="hero__photo-wrap">
+            <img src="assets/hero-spread.jpg" alt="Kemun Addis traditional Ethiopian injera spread with wots, tibs, kitfo, and ayb" class="hero__photo" />
+            <img src="assets/submark-gold.png" alt="Kemun Addis K Submark" class="hero__submark-badge" />
+          </div>
+          <div class="hero__photo-caption">
+            <div>
+              <strong>ከሙን ልዩ ገበታ · The Kemun Spread</strong>
+              <span>Slow-cooked wots, sizzling tibs, and warm teff injera.</span>
+            </div>
+            <button type="button" class="btn-detail" data-open-dish="ln-kemun-combo-1">View Platter</button>
+          </div>
+        </aside>
       </div>
+    </section>
+  </div>
 
-      <!-- Brand Visual Photo Frame (Teff photo mat + Overhead Spread + Gold Submark) -->
-      <aside class="hero__photo-frame" aria-label="Kemun Addis Signature Spread">
-        <div class="hero__photo-wrap">
-          <img src="assets/hero-spread.jpg" alt="Kemun Addis traditional Ethiopian injera spread with wots, tibs, kitfo, and ayb" class="hero__photo" />
-          <img src="assets/submark-gold.png" alt="Kemun Addis K Submark" class="hero__submark-badge" />
-        </div>
-        <div class="hero__photo-caption">
+  <!-- SECOND PAGE: Full Digital Menu View (Hidden until user clicks Explore Menu / meal button / nav) -->
+  <div id="menu-page" class="page-view" hidden>
+    <div class="menu-page-bar">
+      <div class="container menu-page-bar__inner">
+        <button type="button" id="btn-back-home" class="btn-detail">← Back to Welcome</button>
+        <span class="eyebrow">KEMUN ADDIS · COMPLETE DIGITAL MENU</span>
+      </div>
+    </div>
+
+    <!-- Meal Classification Cards with Pictures: Breakfast · Lunch · Dinner -->
+    <section class="meal-strip" aria-label="Choose Breakfast, Lunch, or Dinner">
+      <div class="container">
+        <div class="meal-strip__header">
           <div>
-            <strong>ከሙን ልዩ ገበታ · The Kemun Spread</strong>
-            <span>Slow-cooked wots, sizzling tibs, and warm teff injera.</span>
+            <p class="eyebrow">CHOOSE YOUR TABLE SERVICE · ቁርስ · ምሳ · እራት</p>
+            <h2 class="meal-strip__title">Breakfast, Lunch &amp; Dinner</h2>
           </div>
-          <button type="button" class="btn-detail" data-open-dish="ln-kemun-combo-1">View Platter</button>
+          <button type="button" id="btn-show-all-meals" class="btn-detail">Show All Menu</button>
         </div>
-      </aside>
-    </div>
-  </section>
 
-  <!-- Editorial Kitchen Photography Strip (Guidelines p. 31: The Spread, The Hands, The Seed) -->
-  <section class="gallery-strip" aria-label="From the Kemun Addis Kitchen">
-    <div class="container">
-      <div class="gallery-strip__grid">
-        <button type="button" class="gallery-card" data-open-dish="bk-special-breakfast">
-          <img src="assets/buna-breakfast.jpg" alt="Ethiopian breakfast firfir with eggs, honey, and buna coffee" class="gallery-card__img" />
-          <div class="gallery-card__overlay">
-            <span class="gallery-card__tag">MORNING TABLE · ቁርስ</span>
-            <strong>Firfir, Honey &amp; Buna</strong>
-          </div>
-        </button>
-
-        <button type="button" class="gallery-card" data-open-dish="ln-tibs-kitfo">
-          <img src="assets/kitfo-tibs.jpg" alt="Kitfo with niter kibbeh, sizzling beef tibs, ayb, and mitmita" class="gallery-card__img" />
-          <div class="gallery-card__overlay">
-            <span class="gallery-card__tag">FROM THE GRILL · ጥብስ እና ክትፎ</span>
-            <strong>Kitfo &amp; Sizzling Tibs</strong>
-          </div>
-        </button>
-
-        <button type="button" class="gallery-card" data-open-dish="fs-fasting-combo">
-          <img src="assets/hero-spread.jpg" alt="Overhead Ethiopian beyaynetu feast platter with misir, shiro, and ater kik" class="gallery-card__img" />
-          <div class="gallery-card__overlay">
-            <span class="gallery-card__tag">SHARING &amp; FASTING · የጾም ኮምቦ</span>
-            <strong>The Kemun Feast Platter</strong>
-          </div>
-        </button>
+        <div id="meal-classification-grid" class="meal-strip__grid">
+          <!-- Populated dynamically by app.js -->
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
   <!-- Sticky Search, Filters & Category Navigation + Main Menu Workspace -->
   <div class="menu-workspace">
@@ -292,6 +292,7 @@
       </div>
     </div>
   </footer>
+  </div><!-- end #menu-page -->
 
   <!-- Mobile Floating Tray Button -->
   <div id="mobile-tray-bar" class="mobile-tray-bar">

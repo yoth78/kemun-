@@ -50,6 +50,39 @@ window.KEMUN_CATEGORIES = [
   }
 ];
 
+window.KEMUN_MEAL_CLASSIFICATIONS = [
+  {
+    id: 'breakfast',
+    eyebrow: 'MORNING TABLE · ቁርስ',
+    title: 'Breakfast',
+    amharic: 'ቁርስ',
+    hours: '6:00 AM – 11:30 AM',
+    image: 'assets/buna-breakfast.jpg',
+    imageAlt: 'Ethiopian breakfast firfir with farm eggs, golden honey, and buna coffee',
+    subtitle: 'Firfir, bula, fetira with honey & eggs, kinche, and morning buna.'
+  },
+  {
+    id: 'lunch',
+    eyebrow: 'MIDDAY SPREAD · ምሳ',
+    title: 'Lunch',
+    amharic: 'ምሳ',
+    hours: '11:30 AM – 5:00 PM',
+    image: 'assets/hero-spread.jpg',
+    imageAlt: 'Overhead Ethiopian lunch spread with misir wot, shiro, tibs, kitfo, and injera',
+    subtitle: 'Kemun combos, sizzling tibs, slow-cooked wots, and fasting platters.'
+  },
+  {
+    id: 'dinner',
+    eyebrow: 'EVENING TABLE · እራት',
+    title: 'Dinner',
+    amharic: 'እራት',
+    hours: '5:00 PM – Late',
+    image: 'assets/dinner-table.jpg',
+    imageAlt: 'Evening Ethiopian dinner table with clay pot wot, sizzling tibs, and kitfo',
+    subtitle: 'Candlelit kitfo, gored gored, house tibs, warm wots, and evening sharing platters.'
+  }
+];
+
 window.KEMUN_DEFAULT_MENU = [
   // ================= BREAKFAST =================
   {
