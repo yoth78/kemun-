@@ -1158,6 +1158,75 @@ a {
   background: var(--netela-muted);
 }
 
+/* Dish pictures */
+.dish-card__photo {
+  position: relative;
+  margin: -20px -22px 16px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--netela-muted);
+  cursor: pointer;
+}
+
+.dish-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s var(--ease-out);
+}
+
+.dish-card:hover .dish-card__photo img {
+  transform: scale(1.03);
+}
+
+.dish-card__photo--placeholder,
+.dish-row__photo--placeholder {
+  display: grid;
+  place-items: center;
+  background: var(--addis-night);
+}
+
+.dish-card__photo--placeholder {
+  aspect-ratio: 16 / 5;
+}
+
+.dish-card__photo--placeholder img {
+  width: 44px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+.dish-row__photo {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--netela-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dish-row__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dish-row__photo--placeholder img {
+  width: 34px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dish-card__photo img { transition: none; }
+  .dish-card:hover .dish-card__photo img { transform: none; }
+}
+
 .dish-card__top {
   display: flex;
   justify-content: space-between;
@@ -1346,7 +1415,7 @@ a {
 
 .dish-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: auto 1fr auto;
   gap: 16px;
   align-items: center;
   padding: 15px 20px;
@@ -1924,16 +1993,23 @@ a {
     display: block;
   }
   .dish-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: auto 1fr;
+    align-items: start;
+  }
+  .dish-row__photo {
+    width: 60px;
+    height: 60px;
   }
   .dish-row__right {
+    grid-column: 1 / -1;
     justify-content: space-between;
   }
 }
 
 /* Print Stylesheet */
 @media print {
-  .topbar, .controls-bar, .mobile-tray-bar, .btn-add, .btn-detail, .staff-banner, .site-footer__actions {
+  .topbar, .controls-bar, .mobile-tray-bar, .btn-add, .btn-detail, .staff-banner, .site-footer__actions,
+  .dish-card__photo, .dish-row__photo {
     display: none !important;
   }
   body {

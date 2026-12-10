@@ -438,6 +438,29 @@
     return badges.length ? `<div class="dish-card__badges">${badges.join('')}</div>` : '';
   }
 
+  // A dish's own picture (set on the admin page), else a house photo for its kind of dish.
+  const GRILL_IDS = ['ln-kitfo', 'ln-gored-gored', 'ln-tibs-kitfo', 'ln-kemun-tibs', 'ln-awaze-tibs', 'ln-kemun-dekka'];
+  function dishPhoto(item) {
+    if (item.image) return item.image;
+    if (item.category === 'breakfast') return 'assets/buna-breakfast.jpg';
+    const dinner = state.activeCategory === 'dinner';
+    if (GRILL_IDS.includes(item.id)) return dinner ? 'assets/dinner-table.jpg' : 'assets/kitfo-tibs.jpg';
+    if (item.category === 'lunch' || item.category === 'fasting') return dinner ? 'assets/dinner-table.jpg' : 'assets/hero-spread.jpg';
+    return null;
+  }
+
+  function renderDishPhoto(item, cls) {
+    const src = dishPhoto(item);
+    if (!src) {
+      return `<div class="${cls} ${cls}--placeholder" data-open-dish="${item.id}" aria-hidden="true">
+        <img src="assets/submark-gold.png" alt="" loading="lazy" />
+      </div>`;
+    }
+    return `<div class="${cls}" data-open-dish="${item.id}">
+      <img src="${escapeHTML(src)}" alt="${escapeHTML(item.name)}" loading="lazy" />
+    </div>`;
+  }
+
   function renderDishCard(item) {
     const primaryTitle = state.langMode === 'am-en' ? (item.amharic || item.name) : item.name;
     const secondaryTitle = state.langMode === 'am-en' ? item.name : item.amharic;
@@ -446,6 +469,7 @@
     return `
       <article class="dish-card ${item.available ? '' : 'is-unavailable'}" data-dish-id="${item.id}">
         <div>
+          ${renderDishPhoto(item, 'dish-card__photo')}
           ${renderBadges(item)}
           <div class="dish-card__top">
             <div>
@@ -485,6 +509,7 @@
 
     return `
       <div class="dish-row ${item.available ? '' : 'is-unavailable'}" data-dish-id="${item.id}">
+        ${renderDishPhoto(item, 'dish-row__photo')}
         <div class="dish-row__main">
           ${renderBadges(item)}
           <div class="dish-row__headline">
@@ -800,14 +825,7 @@
       ? pairingItems
       : state.menu.filter((m) => m.category === 'extras' && m.available).slice(0, 4);
 
-    let modalPhoto = null;
-    if (item.image) modalPhoto = item.image;
-    else if (item.category === 'breakfast') modalPhoto = 'assets/buna-breakfast.jpg';
-    else if (['ln-kitfo', 'ln-gored-gored', 'ln-tibs-kitfo', 'ln-kemun-tibs', 'ln-awaze-tibs', 'ln-kemun-dekka'].includes(item.id)) {
-      modalPhoto = state.activeCategory === 'dinner' ? 'assets/dinner-table.jpg' : 'assets/kitfo-tibs.jpg';
-    } else if (item.category === 'lunch' || item.category === 'fasting') {
-      modalPhoto = state.activeCategory === 'dinner' ? 'assets/dinner-table.jpg' : 'assets/hero-spread.jpg';
-    }
+    const modalPhoto = dishPhoto(item);
 
     els.dishModalContent.innerHTML = `
       ${modalPhoto ? `<img src="${modalPhoto}" alt="${escapeHTML(item.name)}" class="modal__photo" />` : ''}
