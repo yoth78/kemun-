@@ -316,7 +316,7 @@
           <div class="dish-am">${esc(i.amharic || '')}${i.subSection ? ` · ${esc(i.subSection)}` : ''}</div>
         </td>
         <td><span class="cat-chip">${esc(catTitle(i.category))}</span></td>
-        <td class="num"><input class="price-input" type="number" min="0" step="5" value="${Number(i.price)}" data-price aria-label="Price for ${esc(i.name)}" /></td>
+        <td class="num"><input class="price-input" type="number" min="0" step="any" value="${Number(i.price)}" data-price aria-label="Price for ${esc(i.name)}" /></td>
         <td><label class="switch"><input type="checkbox" data-avail ${i.available ? 'checked' : ''} aria-label="${esc(i.name)} available" /><span></span></label></td>
         <td><div class="row-actions">
           <button type="button" class="btn btn--ghost btn--sm" data-edit>Edit</button>
