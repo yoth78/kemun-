@@ -11,7 +11,7 @@ KEMUN_ADMIN_PASSWORD='choose-a-strong-password' node server.js
 ```
 
 - Menu: http://localhost:3000/
-- Admin: http://localhost:3000/admin.html (also linked as **Staff Login** in the menu footer)
+- Admin: http://localhost:3000/admin (type it in the address bar, for example `kemun.com/admin`. It is not linked from the public site.)
 
 If you start it without `KEMUN_ADMIN_PASSWORD`, a password is generated and printed once in the terminal.
 You can change it later under **Settings** in the admin page.

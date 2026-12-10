@@ -110,7 +110,7 @@ if (!admin) {
   if (!process.env.KEMUN_ADMIN_PASSWORD) {
     console.log('\n  No admin password was set, so one was generated for you:');
     console.log(`    ${initial}`);
-    console.log('  Sign in at /admin.html and change it under Settings.\n');
+    console.log('  Sign in at /admin and change it under Settings.\n');
   }
 }
 
@@ -206,6 +206,10 @@ const PUBLIC_DIRS = /^\/(assets|uploads)\/[A-Za-z0-9._-]+$/;
 
 function serveStatic(req, res, pathname) {
   if (pathname === '/') pathname = '/index.html';
+  // The admin page lives at /admin (not linked from the public site). Old links to /admin.html go there too.
+  if (pathname === '/admin/' || pathname === '/admin.html') {
+    return send(res, 301, '', { Location: '/admin' });
+  }
   if (pathname === '/admin') pathname = '/admin.html';
   if (!PUBLIC_FILES.test(pathname) && !PUBLIC_DIRS.test(pathname)) {
     return send(res, 404, 'Not found', { 'Content-Type': 'text/plain' });
@@ -478,7 +482,7 @@ const server = http.createServer(async (req, res) => {
 if (require.main === module) {
   server.listen(PORT, () => {
     console.log(`Kemun Addis running at http://localhost:${PORT}`);
-    console.log(`Admin dashboard:      http://localhost:${PORT}/admin.html`);
+    console.log(`Admin dashboard:      http://localhost:${PORT}/admin`);
   });
 }
 
