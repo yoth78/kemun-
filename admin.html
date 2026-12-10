@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Kemun Addis · Admin</title>
+  <link rel="icon" type="image/png" href="assets/app-seed-dark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="login-view" class="login" hidden>
+    <form id="login-form" class="login__card" autocomplete="on">
+      <img src="assets/logo-primary-dark.png" alt="Kemun Addis" class="login__logo" />
+      <h1>Admin sign in</h1>
+      <p class="muted">Manage the menu, pictures and website visits.</p>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" id="login-password" autocomplete="current-password" required />
+      </label>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button type="submit" class="btn btn--primary btn--block">Sign in</button>
+      <a href="index.html" class="login__back">← Back to the website</a>
+    </form>
+  </section>
+
+  <!-- Unavailable (opened without server.js) -->
+  <section id="offline-view" class="login" hidden>
+    <div class="login__card">
+      <img src="assets/logo-primary-dark.png" alt="Kemun Addis" class="login__logo" />
+      <h1>Server not running</h1>
+      <p class="muted">The admin page needs the Kemun Addis server. Start it from the project folder with <code>node server.js</code>, then open <code>http://localhost:3000/admin.html</code>.</p>
+    </div>
+  </section>
+
+  <!-- App -->
+  <div id="app-view" class="app" hidden>
+    <aside class="sidebar">
+      <img src="assets/logo-primary-light.png" alt="Kemun Addis" class="sidebar__logo" />
+      <nav class="sidebar__nav" aria-label="Admin sections">
+        <button type="button" class="nav-btn is-active" data-tab="dashboard">Dashboard</button>
+        <button type="button" class="nav-btn" data-tab="items">Menu items</button>
+        <button type="button" class="nav-btn" data-tab="pictures">Pictures</button>
+        <button type="button" class="nav-btn" data-tab="settings">Settings</button>
+      </nav>
+      <div class="sidebar__foot">
+        <a href="index.html" target="_blank" rel="noopener" class="sidebar__link">View website ↗</a>
+        <button type="button" id="btn-logout" class="sidebar__link">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- Dashboard -->
+      <section id="tab-dashboard" class="tab">
+        <header class="tab__head">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>Website visitors</h1>
+          </div>
+          <label class="field field--inline">
+            <span>Year</span>
+            <select id="year-select"></select>
+          </label>
+        </header>
+
+        <div class="kpis" id="kpis"></div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <h2 id="monthly-title">Visits per month</h2>
+              <p class="muted small">Visits = page opens. Customers = different devices (counted once per month).</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-toggle-table" aria-pressed="false">Show table</button>
+          </div>
+          <div id="monthly-chart" class="chart"></div>
+          <div id="monthly-table" class="table-wrap" hidden></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <h2>Visits per year</h2>
+          </div>
+          <div id="yearly-table" class="table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Menu items -->
+      <section id="tab-items" class="tab" hidden>
+        <header class="tab__head">
+          <div>
+            <p class="eyebrow">MENU</p>
+            <h1>Menu items</h1>
+          </div>
+          <button type="button" class="btn btn--primary" id="btn-add-item">+ Add item</button>
+        </header>
+
+        <div class="toolbar">
+          <input type="search" id="item-search" placeholder="Search dishes…" aria-label="Search dishes" />
+          <select id="item-category" aria-label="Filter by category">
+            <option value="all">All categories</option>
+          </select>
+          <span class="muted small" id="item-count"></span>
+        </div>
+
+        <div class="panel panel--flush">
+          <div class="table-wrap">
+            <table class="items-table">
+              <thead>
+                <tr>
+                  <th scope="col">Picture</th>
+                  <th scope="col">Dish</th>
+                  <th scope="col">Category</th>
+                  <th scope="col" class="num">Price (ETB)</th>
+                  <th scope="col">Available</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="items-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pictures -->
+      <section id="tab-pictures" class="tab" hidden>
+        <header class="tab__head">
+          <div>
+            <p class="eyebrow">PICTURES</p>
+            <h1>Pictures</h1>
+          </div>
+        </header>
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <h2>Breakfast · Lunch · Dinner cards</h2>
+              <p class="muted small">The large photos customers tap to pick a meal.</p>
+            </div>
+          </div>
+          <div id="meal-pictures" class="meal-pics"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head">
+            <div>
+              <h2>Dish pictures</h2>
+              <p class="muted small">Shown at the top of a dish's details. Click a dish to change its picture.</p>
+            </div>
+          </div>
+          <div id="dish-pictures" class="dish-pics"></div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="tab-settings" class="tab" hidden>
+        <header class="tab__head">
+          <div>
+            <p class="eyebrow">SETTINGS</p>
+            <h1>Settings</h1>
+          </div>
+        </header>
+        <div class="panel panel--narrow">
+          <h2>Change admin password</h2>
+          <form id="password-form" class="stack">
+            <label class="field"><span>Current password</span><input type="password" name="current" autocomplete="current-password" required /></label>
+            <label class="field"><span>New password (8+ characters)</span><input type="password" name="next" minlength="8" autocomplete="new-password" required /></label>
+            <label class="field"><span>Repeat new password</span><input type="password" name="repeat" minlength="8" autocomplete="new-password" required /></label>
+            <p class="form-error" id="password-error" role="alert"></p>
+            <button type="submit" class="btn btn--primary">Update password</button>
+          </form>
+        </div>
+        <div class="panel panel--narrow">
+          <h2>Reset menu</h2>
+          <p class="muted">Put every dish, price and picture back to the original menu sheet. Added dishes are removed.</p>
+          <button type="button" class="btn btn--danger" id="btn-reset-menu">Reset menu to original</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Item editor -->
+  <dialog id="item-dialog" class="dialog">
+    <form id="item-form" method="dialog" class="stack">
+      <header class="dialog__head">
+        <h2 id="item-dialog-title">Edit item</h2>
+        <button type="button" class="btn-x" data-close aria-label="Close">&times;</button>
+      </header>
+
+      <div class="photo-edit">
+        <div class="photo-edit__preview" id="item-photo-preview"></div>
+        <div class="stack stack--tight">
+          <label class="btn btn--ghost btn--sm file-btn">
+            Upload picture
+            <input type="file" accept="image/jpeg,image/png,image/webp" id="item-photo-input" />
+          </label>
+          <button type="button" class="btn btn--ghost btn--sm" id="item-photo-remove">Use default picture</button>
+          <p class="muted small">JPG, PNG or WebP, up to 5 MB.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <label class="field"><span>Name (English)</span><input name="name" required maxlength="120" /></label>
+        <label class="field"><span>Name (Amharic)</span><input name="amharic" maxlength="120" /></label>
+        <label class="field"><span>Category</span><select name="category" id="item-form-category"></select></label>
+        <label class="field"><span>Section</span><input name="subSection" maxlength="80" placeholder="e.g. Daily Specials" /></label>
+        <label class="field"><span>Price (ETB)</span><input name="price" type="number" min="0" step="5" required /></label>
+        <label class="field"><span>Spice level</span>
+          <select name="spice">
+            <option value="1">1 · Mild</option><option value="2">2 · Warm</option><option value="3">3 · Medium</option>
+            <option value="4">4 · Hot</option><option value="5">5 · Fiery</option>
+          </select>
+        </label>
+      </div>
+      <label class="field"><span>Description</span><textarea name="description" rows="3" maxlength="600"></textarea></label>
+      <div class="checks">
+        <label><input type="checkbox" name="available" /> Available</label>
+        <label><input type="checkbox" name="signature" /> Signature</label>
+        <label><input type="checkbox" name="fasting" /> Fasting</label>
+        <label><input type="checkbox" name="priceUpdated" /> “Price updated” tag</label>
+      </div>
+      <p class="form-error" id="item-error" role="alert"></p>
+      <footer class="dialog__foot">
+        <button type="button" class="btn btn--danger btn--sm" id="item-delete">Remove item</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+        <button type="submit" class="btn btn--primary" id="item-save">Save</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- Confirm -->
+  <dialog id="confirm-dialog" class="dialog dialog--sm">
+    <form method="dialog" class="stack">
+      <h2 id="confirm-title">Are you sure?</h2>
+      <p id="confirm-text" class="muted"></p>
+      <footer class="dialog__foot">
+        <span class="spacer"></span>
+        <button value="cancel" class="btn btn--ghost">Cancel</button>
+        <button value="ok" class="btn btn--danger" id="confirm-ok">Remove</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="chart-tip" class="chart-tip" hidden></div>
+
+  <script src="menu-data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

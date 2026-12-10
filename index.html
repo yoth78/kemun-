@@ -76,19 +76,6 @@
     </div>
   </header>
 
-  <!-- Staff Edit Mode Banner (Hidden unless Staff Mode is toggled on) -->
-  <div id="staff-banner" class="staff-banner" hidden>
-    <div class="container staff-banner__inner">
-      <span>Staff Menu Manager Active — Edit ETB prices, toggle availability (✓), or add dishes live.</span>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" id="btn-add-new-dish" class="btn-detail" style="background:#153140; color:#F3EEE4; border-color:#153140;">+ Add New Item</button>
-        <button type="button" id="btn-export-menu" class="btn-detail" style="background:rgba(243,238,228,0.85);">Export JSON</button>
-        <button type="button" id="btn-reset-menu" class="btn-detail" style="background:rgba(243,238,228,0.85);">Reset Defaults</button>
-        <button type="button" id="btn-exit-staff" class="btn-detail" style="background:#fff;">Done</button>
-      </div>
-    </div>
-  </div>
-
   <!-- FIRST PAGE: Landing / Cover View -->
   <div id="home-page" class="page-view">
     <!-- Hero Section -->
@@ -288,7 +275,7 @@
       <div class="footer__controls site-footer__actions">
         <button type="button" id="btn-replay-welcome" class="btn-footer">Replay Welcome</button>
         <button type="button" id="btn-print-menu" class="btn-footer">Print Menu</button>
-        <button type="button" id="btn-toggle-staff" class="btn-footer">Staff Menu Manager</button>
+        <a href="admin.html" class="btn-footer" rel="nofollow">Staff Login</a>
       </div>
     </div>
   </footer>
@@ -309,63 +296,6 @@
   <div id="dish-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-dish-title" hidden>
     <div class="modal__panel" id="dish-modal-content">
       <!-- Populated dynamically -->
-    </div>
-  </div>
-
-  <!-- Staff Add/Edit Dish Modal -->
-  <div id="staff-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="staff-modal-title" hidden>
-    <div class="modal__panel">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-        <h2 id="staff-modal-title" style="font-family:var(--font-display); margin:0; font-size:26px; font-weight:400;">Add Menu Item</h2>
-        <button type="button" id="btn-close-staff-modal" class="btn-close btn-close--dark" aria-label="Close">&times;</button>
-      </div>
-      <form id="staff-add-form" style="display:flex; flex-direction:column; gap:12px;">
-        <label style="font-size:13px; font-weight:600;">
-          Category
-          <select name="category" required style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;">
-            <option value="breakfast">Breakfast Menu</option>
-            <option value="lunch">Lunch Menu</option>
-            <option value="fasting">Fasting Classics</option>
-            <option value="drinks">Drinks</option>
-            <option value="extras">Extras</option>
-          </select>
-        </label>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <label style="font-size:13px; font-weight:600;">
-            English Name
-            <input name="name" required placeholder="e.g. Doro Wot" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;" />
-          </label>
-          <label style="font-size:13px; font-weight:600;">
-            Amharic Name
-            <input name="amharic" placeholder="e.g. ዶሮ ወጥ" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;" />
-          </label>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-          <label style="font-size:13px; font-weight:600;">
-            Price (ETB)
-            <input name="price" type="number" min="1" step="5" required placeholder="900" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;" />
-          </label>
-          <label style="font-size:13px; font-weight:600;">
-            Spice Level (1–5 Seeds)
-            <select name="spice" style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;">
-              <option value="1">1 · Mild</option>
-              <option value="2">2 · Warm</option>
-              <option value="3" selected>3 · Spiced</option>
-              <option value="4">4 · Hot</option>
-              <option value="5">5 · Fire (Mitmita)</option>
-            </select>
-          </label>
-        </div>
-        <label style="font-size:13px; font-weight:600;">
-          Description
-          <textarea name="description" rows="2" placeholder="Slow-cooked in berbere and niter kibe..." style="width:100%; padding:9px 12px; border-radius:8px; border:1px solid var(--addis-night-20); margin-top:4px; background:#fff;"></textarea>
-        </label>
-        <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600;">
-          <input type="checkbox" name="fasting" />
-          Fasting / Plant-based item
-        </label>
-        <button type="submit" class="hero__cta" style="justify-content:center; margin-top:6px;">Save to Live Menu</button>
-      </form>
     </div>
   </div>
 

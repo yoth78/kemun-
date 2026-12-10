@@ -7,3 +7,7 @@ Kemun Addis Brand Guidelines.pdf
 # OS / Editor files
 .DS_Store
 Thumbs.db
+
+# Admin server data (menu edits, visit counts, admin password hash) and uploaded pictures
+data/
+uploads/

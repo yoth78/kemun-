@@ -2,19 +2,69 @@
   'use strict';
 
   const STORAGE_MENU_KEY = 'kemun_addis_menu_v1';
+  const STORAGE_VISITOR_KEY = 'kemun_addis_visitor_v1';
   const STORAGE_TRAY_KEY = 'kemun_addis_tray_v1';
 
   const deepClone = (obj) => JSON.parse(JSON.stringify(obj));
 
+  // The live menu comes from the server (managed on admin.html). The last copy is cached so the
+  // page paints instantly, and the built-in menu is used when the site is opened without the server.
   function loadMenu() {
     try {
       const saved = localStorage.getItem(STORAGE_MENU_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
+          applyMealImages(parsed.mealImages);
+          return parsed.items;
+        }
       }
     } catch (_) {}
     return deepClone(window.KEMUN_DEFAULT_MENU);
+  }
+
+  function applyMealImages(mealImages) {
+    if (!mealImages || !window.KEMUN_MEAL_CLASSIFICATIONS) return;
+    window.KEMUN_MEAL_CLASSIFICATIONS.forEach((meal) => {
+      if (typeof mealImages[meal.id] === 'string') meal.image = mealImages[meal.id];
+    });
+  }
+
+  function fetchLiveMenu() {
+    if (!window.fetch || window.location.protocol === 'file:') return;
+    fetch('/api/menu', { cache: 'no-store' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || !Array.isArray(data.items)) return;
+        state.menu = data.items;
+        applyMealImages(data.mealImages);
+        try {
+          localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify({ items: data.items, mealImages: data.mealImages }));
+        } catch (_) {}
+        renderMenu();
+        renderTray();
+      })
+      .catch(() => {});
+  }
+
+  // Anonymous visit counter for the admin dashboard: one random id per browser, one visit per tab session.
+  function recordVisit() {
+    if (!window.fetch || window.location.protocol === 'file:') return;
+    try {
+      if (sessionStorage.getItem('kemun_addis_visit_sent')) return;
+      let id = localStorage.getItem(STORAGE_VISITOR_KEY);
+      if (!id) {
+        id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : `v-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+        localStorage.setItem(STORAGE_VISITOR_KEY, id);
+      }
+      sessionStorage.setItem('kemun_addis_visit_sent', '1');
+      fetch('/api/visit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ visitorId: id }),
+        keepalive: true
+      }).catch(() => {});
+    } catch (_) {}
   }
 
   function loadTray() {
@@ -38,7 +88,6 @@
     onlySignature: false,
     viewMode: 'cards', // 'cards' | 'list'
     langMode: 'en-am', // 'en-am' | 'am-en'
-    staffMode: new URLSearchParams(window.location.search).get('staff') === '1',
     tableNumber: '',
     includeEstimateExtras: false,
     modalDishId: null
@@ -72,16 +121,6 @@
     backdrop: document.getElementById('backdrop'),
     dishModal: document.getElementById('dish-modal'),
     dishModalContent: document.getElementById('dish-modal-content'),
-    staffModal: document.getElementById('staff-modal'),
-    btnCloseStaffModal: document.getElementById('btn-close-staff-modal'),
-    staffAddForm: document.getElementById('staff-add-form'),
-    // Staff Mode
-    staffBanner: document.getElementById('staff-banner'),
-    btnToggleStaff: document.getElementById('btn-toggle-staff'),
-    btnExitStaff: document.getElementById('btn-exit-staff'),
-    btnAddNewDish: document.getElementById('btn-add-new-dish'),
-    btnExportMenu: document.getElementById('btn-export-menu'),
-    btnResetMenu: document.getElementById('btn-reset-menu'),
     btnPrintMenu: document.getElementById('btn-print-menu'),
     btnReplayWelcome: document.getElementById('btn-replay-welcome'),
     welcomeSplash: document.getElementById('welcome-splash'),
@@ -207,12 +246,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-  }
-
-  function saveMenu() {
-    try {
-      localStorage.setItem(STORAGE_MENU_KEY, JSON.stringify(state.menu));
-    } catch (_) {}
   }
 
   function saveTray() {
@@ -405,24 +438,6 @@
     return badges.length ? `<div class="dish-card__badges">${badges.join('')}</div>` : '';
   }
 
-  function renderStaffInline(item) {
-    if (!state.staffMode) return '';
-    return `
-      <div class="staff-inline-controls">
-        <label style="font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:6px;">
-          ETB
-          <input type="number" min="0" step="5" value="${item.price}" class="staff-price-input" data-staff-price="${item.id}" aria-label="Edit price for ${escapeHTML(item.name)}" />
-        </label>
-        <button type="button" class="btn-detail" data-staff-avail="${item.id}">
-          ${item.available ? '✓ Available' : 'Mark Available'}
-        </button>
-        <button type="button" class="btn-detail" data-staff-updated="${item.id}">
-          ${item.priceUpdated ? 'Clear Update Tag' : 'Flag Price Update'}
-        </button>
-      </div>
-    `;
-  }
-
   function renderDishCard(item) {
     const primaryTitle = state.langMode === 'am-en' ? (item.amharic || item.name) : item.name;
     const secondaryTitle = state.langMode === 'am-en' ? item.name : item.amharic;
@@ -458,7 +473,6 @@
               </button>
             </div>
           </div>
-          ${renderStaffInline(item)}
         </div>
       </article>
     `;
@@ -479,7 +493,6 @@
           </div>
           <p class="dish-row__desc">${escapeHTML(item.description)}</p>
           ${showSpice ? renderSpiceScale(item.spice) : ''}
-          ${renderStaffInline(item)}
         </div>
 
         <div class="dish-row__right">
@@ -758,12 +771,10 @@
   function closeAllOverlays() {
     els.backdrop.classList.remove('is-open');
     els.dishModal.classList.remove('is-open');
-    els.staffModal.classList.remove('is-open');
     els.trayDrawer.classList.remove('is-open');
     setTimeout(() => {
       els.backdrop.hidden = true;
       els.dishModal.hidden = true;
-      els.staffModal.hidden = true;
       els.trayDrawer.hidden = true;
     }, 260);
   }
@@ -790,7 +801,8 @@
       : state.menu.filter((m) => m.category === 'extras' && m.available).slice(0, 4);
 
     let modalPhoto = null;
-    if (item.category === 'breakfast') modalPhoto = 'assets/buna-breakfast.jpg';
+    if (item.image) modalPhoto = item.image;
+    else if (item.category === 'breakfast') modalPhoto = 'assets/buna-breakfast.jpg';
     else if (['ln-kitfo', 'ln-gored-gored', 'ln-tibs-kitfo', 'ln-kemun-tibs', 'ln-awaze-tibs', 'ln-kemun-dekka'].includes(item.id)) {
       modalPhoto = state.activeCategory === 'dinner' ? 'assets/dinner-table.jpg' : 'assets/kitfo-tibs.jpg';
     } else if (item.category === 'lunch' || item.category === 'fasting') {
@@ -882,14 +894,6 @@
     openBackdrop();
     els.dishModal.hidden = false;
     requestAnimationFrame(() => els.dishModal.classList.add('is-open'));
-  }
-
-  function setStaffMode(enabled) {
-    state.staffMode = enabled;
-    els.staffBanner.hidden = !enabled;
-    els.btnToggleStaff.classList.toggle('is-active', enabled);
-    els.btnToggleStaff.textContent = enabled ? 'Staff Mode: ON' : 'Staff Menu Manager';
-    renderMenu();
   }
 
   // ================= EVENT WIRING =================
@@ -1038,7 +1042,7 @@
     document.getElementById('menu-controls').scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Delegated Menu Root clicks (Add, Detail, Reset Filters, Staff Inline edits)
+  // Delegated Menu Root clicks (Add, Detail, Reset Filters)
   els.menuRoot.addEventListener('click', (e) => {
     const addBtn = e.target.closest('[data-add-dish]');
     if (addBtn) {
@@ -1066,42 +1070,6 @@
       renderMenu();
       renderSpiceLegend();
       return;
-    }
-
-    const availBtn = e.target.closest('[data-staff-avail]');
-    if (availBtn) {
-      const item = state.menu.find((m) => m.id === availBtn.dataset.staffAvail);
-      if (item) {
-        item.available = !item.available;
-        saveMenu();
-        renderMenu();
-        showToast(`${item.name}: ${item.available ? 'Marked Available' : 'Marked Sold Out'}`);
-      }
-      return;
-    }
-
-    const updBtn = e.target.closest('[data-staff-updated]');
-    if (updBtn) {
-      const item = state.menu.find((m) => m.id === updBtn.dataset.staffUpdated);
-      if (item) {
-        item.priceUpdated = !item.priceUpdated;
-        saveMenu();
-        renderMenu();
-      }
-    }
-  });
-
-  els.menuRoot.addEventListener('change', (e) => {
-    const priceInput = e.target.closest('[data-staff-price]');
-    if (!priceInput) return;
-    const item = state.menu.find((m) => m.id === priceInput.dataset.staffPrice);
-    const val = Number(priceInput.value);
-    if (item && Number.isFinite(val) && val >= 0) {
-      item.price = val;
-      item.priceUpdated = true;
-      saveMenu();
-      renderMenu();
-      showToast(`Updated ${item.name} to ETB ${formatETB(val)}`);
     }
   });
 
@@ -1191,70 +1159,6 @@
     }
   });
 
-  // Staff Menu Manager events
-  els.btnToggleStaff.addEventListener('click', () => setStaffMode(!state.staffMode));
-  els.btnExitStaff.addEventListener('click', () => setStaffMode(false));
-
-  els.btnAddNewDish.addEventListener('click', () => {
-    openBackdrop();
-    els.staffModal.hidden = false;
-    requestAnimationFrame(() => els.staffModal.classList.add('is-open'));
-  });
-
-  els.btnCloseStaffModal.addEventListener('click', closeAllOverlays);
-
-  els.staffAddForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(els.staffAddForm);
-    const category = String(fd.get('category') || 'lunch');
-    const name = String(fd.get('name') || '').trim();
-    const amharic = String(fd.get('amharic') || '').trim();
-    const price = Number(fd.get('price') || 0);
-    const spice = Number(fd.get('spice') || 3);
-    const description = String(fd.get('description') || '').trim() || 'Prepared fresh in the Kemun Addis kitchen.';
-    const isFasting = fd.get('fasting') === 'on' || category === 'fasting';
-
-    if (!name || price <= 0) return;
-
-    state.menu.unshift({
-      id: `custom-${Date.now()}`,
-      category,
-      subSection: 'Daily Specials',
-      name,
-      amharic,
-      price,
-      spice,
-      available: true,
-      priceUpdated: true,
-      tags: isFasting ? ['fasting', 'signature'] : ['signature'],
-      description,
-      pairings: ['ex-injera', 'ex-ayb']
-    });
-    saveMenu();
-    els.staffAddForm.reset();
-    closeAllOverlays();
-    renderMenu();
-    showToast(`Added ${name} to live menu`);
-  });
-
-  els.btnExportMenu.addEventListener('click', () => {
-    const blob = new Blob([JSON.stringify(state.menu, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'kemun-addis-menu.json';
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('Exported kemun-addis-menu.json');
-  });
-
-  els.btnResetMenu.addEventListener('click', () => {
-    state.menu = deepClone(window.KEMUN_DEFAULT_MENU);
-    localStorage.removeItem(STORAGE_MENU_KEY);
-    renderMenu();
-    showToast('Menu reset to original sheet prices');
-  });
-
   els.btnPrintMenu.addEventListener('click', () => window.print());
   if (els.btnReplayWelcome) {
     els.btnReplayWelcome.addEventListener('click', () => {
@@ -1280,9 +1184,11 @@
   });
 
   // Initial Render
+  fetchLiveMenu();
+  recordVisit();
   runWelcomeSplash();
   updateServiceWindow();
-  setStaffMode(state.staffMode);
+  renderMenu();
   renderSpiceLegend();
   renderTray();
   if (window.location.hash === '#menu') {

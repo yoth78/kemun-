@@ -1610,6 +1610,9 @@ a {
 }
 
 .btn-footer {
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
   background: rgba(243, 238, 228, 0.08);
   border: 1px solid rgba(243, 238, 228, 0.22);
   color: var(--netela);
